@@ -1,0 +1,382 @@
+/* =====================================
+   SUDOKU PRO - MODERN MUSIC PLAYER
+===================================== */
+
+#musicPlayer {
+    width: 82%;
+    max-width: 720px;
+    margin: 35px auto;
+    padding: 24px 28px;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid transparent;
+    border-radius: 24px;
+
+    background:
+        linear-gradient(135deg, #17142f, #29205c, #17142f)
+        padding-box,
+        linear-gradient(
+            120deg,
+            #8b5cf6,
+            #00d4ff,
+            #ec4899,
+            #8b5cf6
+        ) border-box;
+
+    background-size: 100% 100%, 300% 300%;
+
+    animation: musicBorder 8s ease infinite;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(139, 92, 246, 0.18);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#musicPlayer:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+/* Animated Border */
+
+@keyframes musicBorder {
+    0% {
+        background-position: 0% 50%, 0% 50%;
+    }
+
+    50% {
+        background-position: 0% 50%, 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%, 0% 50%;
+    }
+}
+
+/* Music Player Heading */
+
+#musicPlayer h2 {
+    font-size: 27px;
+    margin: 0 0 20px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Track Display */
+
+#trackName {
+    padding: 16px;
+    margin: 15px 0 22px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.04);
+}
+
+/* Music Controls */
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.music-controls button {
+    min-width: 115px;
+    padding: 13px 17px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #7658ff, #a855f7);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(118, 88, 255, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+.music-controls button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.4);
+}
+
+.music-controls button:active {
+    transform: scale(0.96);
+}
+
+/* Volume Section */
+
+.volume-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 22px auto 15px;
+
+    color: #ffffff;
+    font-size: 15px;
+}
+
+#volumeSlider {
+    width: 165px;
+    cursor: pointer;
+    accent-color: #a78bfa;
+}
+
+#volumeValue {
+    font-weight: bold;
+    color: #c4b5fd;
+    min-width: 45px;
+}
+
+/* Music Status */
+
+#musicStatus {
+    margin-top: 17px;
+    padding: 11px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    color: #d8d4ff;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    #musicPlayer {
+        width: 90%;
+        padding: 20px 14px;
+    }
+
+    #musicPlayer h2 {
+        font-size: 23px;
+    }
+
+    .music-controls {
+        gap: 8px;
+    }
+
+    .music-controls button {
+        min-width: 105px;
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    #trackName {
+        font-size: 16px;
+    }
+
+    #volumeSlider {
+        width: 110px;
+    }
+}
+
+/* =========================================
+   MUSIC PLAYER - THEME SPECIFIC COLOURS
+========================================= */
+
+/* PURPLE DREAM 💜 */
+body[data-theme="purple"] #musicPlayer {
+    background:
+        linear-gradient(135deg, #17102d, #392064, #21133d) padding-box,
+        linear-gradient(120deg, #a855f7, #ec4899, #8b5cf6, #a855f7) border-box;
+}
+
+body[data-theme="purple"] #trackName {
+    background: rgba(192, 132, 252, 0.13);
+    border-color: rgba(216, 180, 254, 0.25);
+    color: #f3e8ff;
+}
+
+body[data-theme="purple"] .music-controls button {
+    background: linear-gradient(135deg, #9333ea, #c026d3);
+}
+
+body[data-theme="purple"] .music-controls button:hover {
+    background: linear-gradient(135deg, #c026d3, #ec4899);
+}
+
+body[data-theme="purple"] .volume-control,
+body[data-theme="purple"] #musicPlayer h2 {
+    color: #f3e8ff;
+}
+
+body[data-theme="purple"] #volumeSlider {
+    accent-color: #d8b4fe;
+}
+
+body[data-theme="purple"] #volumeValue {
+    color: #e9d5ff;
+}
+
+body[data-theme="purple"] #musicStatus {
+    background: rgba(192, 132, 252, 0.10);
+    color: #e9d5ff;
+}
+
+
+/* DARK MODE 🌙 */
+body[data-theme="dark"] #musicPlayer {
+    background:
+        linear-gradient(135deg, #080808, #191919, #050505) padding-box,
+        linear-gradient(120deg, #ffd700, #ff9f1c, #fff176, #ffd700) border-box;
+}
+
+body[data-theme="dark"] #trackName {
+    background: rgba(255, 215, 0, 0.08);
+    border-color: rgba(255, 215, 0, 0.25);
+    color: #ffd700;
+}
+
+body[data-theme="dark"] .music-controls button {
+    background: linear-gradient(135deg, #9c7600, #d4a900);
+    color: #000000;
+}
+
+body[data-theme="dark"] .music-controls button:hover {
+    background: linear-gradient(135deg, #ffd700, #ffae00);
+}
+
+body[data-theme="dark"] .volume-control,
+body[data-theme="dark"] #musicPlayer h2 {
+    color: #ffd700;
+}
+
+body[data-theme="dark"] #volumeSlider {
+    accent-color: #ffd700;
+}
+
+body[data-theme="dark"] #volumeValue {
+    color: #ffe680;
+}
+
+body[data-theme="dark"] #musicStatus {
+    background: rgba(255, 215, 0, 0.07);
+    color: #ffe680;
+}
+
+
+/* LIGHT MODE ☀️ */
+body[data-theme="light"] #musicPlayer {
+    background:
+        linear-gradient(135deg, #ffffff, #f0f4ff, #e8edff) padding-box,
+        linear-gradient(120deg, #4776e6, #8e54e9, #45caff, #4776e6) border-box;
+}
+
+body[data-theme="light"] #musicPlayer h2 {
+    color: #26345c;
+}
+
+body[data-theme="light"] #trackName {
+    background: rgba(71, 118, 230, 0.09);
+    border-color: rgba(71, 118, 230, 0.2);
+    color: #293d72;
+}
+
+body[data-theme="light"] .music-controls button {
+    background: linear-gradient(135deg, #4776e6, #8e54e9);
+    color: white;
+}
+
+body[data-theme="light"] .music-controls button:hover {
+    background: linear-gradient(135deg, #315bc4, #713acb);
+}
+
+body[data-theme="light"] .volume-control {
+    color: #293d72;
+}
+
+body[data-theme="light"] #volumeSlider {
+    accent-color: #6c63e8;
+}
+
+body[data-theme="light"] #volumeValue {
+    color: #6c63e8;
+}
+
+body[data-theme="light"] #musicStatus {
+    background: rgba(71, 118, 230, 0.07);
+    color: #40568c;
+}
+
+
+/* OCEAN BLUE 🌊 */
+body[data-theme="ocean"] #musicPlayer {
+    background:
+        linear-gradient(135deg, #d5f4ff, #8bd8f5, #b5eaff) padding-box,
+        linear-gradient(120deg, #0077b6, #00b4d8, #48cae4, #0077b6) border-box;
+}
+
+body[data-theme="ocean"] #musicPlayer h2 {
+    color: #003049;
+}
+
+body[data-theme="ocean"] #trackName {
+    background: rgba(0, 119, 182, 0.10);
+    border-color: rgba(0, 95, 150, 0.2);
+    color: #003049;
+}
+
+body[data-theme="ocean"] .music-controls button {
+    background: linear-gradient(135deg, #0077b6, #0096c7);
+    color: white;
+}
+
+body[data-theme="ocean"] .music-controls button:hover {
+    background: linear-gradient(135deg, #005f91, #00b4d8);
+}
+
+body[data-theme="ocean"] .volume-control {
+    color: #003049;
+}
+
+body[data-theme="ocean"] #volumeSlider {
+    accent-color: #0077b6;
+}
+
+body[data-theme="ocean"] #volumeValue {
+    color: #005f91;
+}
+
+body[data-theme="ocean"] #musicStatus {
+    background: rgba(0, 119, 182, 0.08);
+    color: #003049;
+}
+
