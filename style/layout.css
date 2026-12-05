@@ -1,0 +1,463 @@
+#controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: fit-content;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 15px 20px;
+    border: 2px solid var(--theme-border);
+    border-radius: 15px;
+    background: var(--theme-card);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+
+#timer {
+    text-align: center;
+}
+
+#lives {
+    text-align: center;
+    width: 100%;
+}
+
+/* Game Mode Selection */
+
+#modeSelection {
+    text-align: center;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+#modeSelection h2 {
+    color: var(--theme-text);
+    font-size: 28px;
+}
+
+#modeSelection > p {
+    color: var(--theme-text);
+    opacity: 0.8;
+}
+
+.mode-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.mode-card {
+    width: 260px;
+    padding: 25px;
+    border: 2px solid var(--theme-border);
+    border-radius: 18px;
+    background: var(--theme-card);
+    color: var(--theme-text);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--theme-primary);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.mode-icon {
+    font-size: 48px;
+}
+
+.mode-card h3 {
+    font-size: 22px;
+}
+
+.mode-card p {
+    min-height: 45px;
+}
+
+.challenge-times {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.mode-card button {
+    background: var(--theme-primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+/* =====================================
+   TIME CHALLENGE SETUP
+===================================== */
+
+#challengeSetup {
+    text-align: center;
+    margin: 40px auto;
+    padding: 25px 20px;
+    color: var(--theme-text);
+    animation: challengeFadeIn 0.6s ease;
+}
+
+#challengeSetup h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: var(--theme-primary);
+    text-shadow: 0 0 12px var(--theme-primary);
+}
+
+#challengeSetup > p {
+    font-size: 16px;
+    opacity: 0.85;
+    margin-bottom: 35px;
+}
+
+/* =====================================
+   CHALLENGE DIFFICULTY CARDS
+===================================== */
+
+.challenge-difficulty {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+/* Individual Cards */
+
+.challenge-card {
+    position: relative;
+    overflow: hidden;
+
+    width: 260px;
+    min-height: 390px;
+    padding: 25px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border: 2px solid var(--theme-border);
+    border-radius: 20px;
+
+    background: var(--theme-card);
+    color: var(--theme-text);
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+
+    transition: all 0.35s ease;
+}
+
+.challenge-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--theme-primary);
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,0.2),
+        0 0 18px var(--theme-primary);
+}
+
+/* Card Heading */
+
+.challenge-card h3 {
+    font-size: 23px;
+    margin: 10px 0;
+    color: var(--theme-primary);
+}
+
+/* Time Limit */
+
+.challenge-card > p {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Challenge Records */
+
+.challenge-records {
+    width: 100%;
+    margin: 10px 0 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--theme-border);
+    text-align: left;
+}
+
+.challenge-records p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    margin: 12px 0;
+
+    color: var(--theme-text);
+}
+
+.challenge-records span {
+    font-weight: bold;
+    color: var(--theme-primary);
+}
+
+/* Start Buttons */
+
+.challenge-card button {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 15px;
+
+    border: 2px solid var(--theme-border);
+    border-radius: 10px;
+
+    background: var(--theme-primary);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.challenge-card button:hover {
+    background: var(--theme-hover);
+    color: var(--theme-text);
+    border-color: var(--theme-primary);
+    transform: translateY(-3px);
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .challenge-difficulty {
+        gap: 15px;
+    }
+
+    .challenge-card {
+        width: min(100%, 320px);
+        min-height: 370px;
+    }
+
+    .challenge-card h3 {
+        font-size: 21px;
+    }
+
+    .challenge-records p {
+        font-size: 13px;
+    }
+
+    #challengeSetup h2 {
+        font-size: 26px;
+    }
+}
+
+/* Home Screen Theme Selector */
+
+#homeThemeControl {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto;
+    padding: 15px 22px;
+    width: fit-content;
+
+    background: var(--theme-card);
+    border: 2px solid var(--theme-border);
+    border-radius: 15px;
+
+    color: var(--theme-text);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+#homeThemeControl label {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#homeThemeControl select {
+    padding: 10px 15px;
+    border: 2px solid var(--theme-primary);
+    border-radius: 9px;
+
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#homeThemeControl select:hover {
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 10px var(--theme-primary);
+}
+
+/* =====================================
+   TIME CHALLENGE GAMEPLAY HEADER
+===================================== */
+
+#challengeHeader {
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px;
+
+    width: fit-content;
+    min-width: 260px;
+
+    background: var(--theme-card);
+    color: var(--theme-text);
+
+    border: 2px solid var(--theme-border);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+    animation: challengeFadeIn 0.5s ease;
+}
+
+#challengeHeader h2 {
+    color: var(--theme-primary);
+    margin-bottom: 12px;
+}
+
+#challengeDifficultyLabel {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#challengeTimer {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--theme-primary);
+    transition: color 0.3s ease;
+}
+
+/* Challenge Controls */
+
+#challengeControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 15px auto;
+}
+
+#challengeControls button {
+    padding: 11px 18px;
+
+    border: 2px solid var(--theme-border);
+    border-radius: 10px;
+
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+#challengeControls button:hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px var(--theme-primary);
+}
+
+/* ========================================
+   TIME CHALLENGE COUNTDOWN EFFECTS
+======================================== */
+
+#challengeTimer {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* 60-second warning */
+
+#challengeTimer.timer-warning {
+    color: #f59e0b !important;
+    animation: timerWarningPulse 1s infinite;
+}
+
+/* 30-second critical warning */
+
+#challengeTimer.timer-critical {
+    color: #ef4444 !important;
+    animation: timerCriticalPulse 0.5s infinite;
+}
+
+@keyframes timerWarningPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 5px rgba(245, 158, 11, 0.3);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 15px rgba(245, 158, 11, 0.8);
+    }
+
+}
+
+@keyframes timerCriticalPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 5px rgba(239, 68, 68, 0.4);
+    }
+
+    50% {
+        transform: scale(1.1);
+        text-shadow: 0 0 20px rgba(239, 68, 68, 1);
+    }
+
+}
+
+/* ========================================
+   CHALLENGE PERFORMANCE STATISTICS
+======================================== */
+
+.challenge-card-stats {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--theme-border);
+    text-align: left;
+}
+
+.challenge-card-stats p {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    margin: 8px 0;
+    color: var(--theme-text);
+}
+
+.challenge-card-stats span {
+    font-weight: bold;
+    color: var(--theme-primary);
+}
+
+.challenge-option {
+    min-width: 190px;
+}

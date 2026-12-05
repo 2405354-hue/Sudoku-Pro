@@ -1,0 +1,207 @@
+/* =====================================
+   PERSONAL MUSIC LIBRARY
+===================================== */
+
+#personalMusic {
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#personalMusic h3 {
+    font-size: 22px;
+    margin-top: 0;
+}
+
+#musicSource {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#uploadSongBtn {
+    display: inline-block;
+    padding: 13px 22px;
+    margin: 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9333ea, #c026d3);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#uploadSongBtn:hover {
+    transform: translateY(-3px);
+}
+
+#customSongList {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.custom-song {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.2s;
+}
+
+.custom-song-name {
+    flex: 1;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.custom-song button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.15);
+    color: inherit;
+}
+
+.custom-song button:hover {
+    transform: scale(1.08);
+}
+
+.custom-song.active-song {
+    border: 1px solid #a78bfa;
+    background: rgba(167, 139, 250, 0.15);
+}
+
+
+/* PURPLE DREAM */
+
+body[data-theme="purple"] #personalMusic {
+    background: rgba(139, 92, 246, 0.13);
+    border-color: #a855f7;
+    color: #f3e8ff;
+}
+
+body[data-theme="purple"] .custom-song.active-song {
+    border-color: #e879f9;
+}
+
+
+/* DARK MODE */
+
+body[data-theme="dark"] #personalMusic {
+    background: rgba(255, 215, 0, 0.05);
+    border-color: #b89500;
+    color: #ffd700;
+}
+
+body[data-theme="dark"] #uploadSongBtn {
+    background: linear-gradient(135deg, #9c7600, #d4a900);
+    color: black;
+}
+
+body[data-theme="dark"] .custom-song.active-song {
+    border-color: #ffd700;
+}
+
+
+/* LIGHT MODE */
+
+body[data-theme="light"] #personalMusic {
+    background: rgba(71, 118, 230, 0.07);
+    border-color: #8e9de0;
+    color: #293d72;
+}
+
+body[data-theme="light"] #uploadSongBtn {
+    background: linear-gradient(135deg, #4776e6, #8e54e9);
+}
+
+body[data-theme="light"] .custom-song.active-song {
+    border-color: #4776e6;
+}
+
+
+/* OCEAN BLUE */
+
+body[data-theme="ocean"] #personalMusic {
+    background: rgba(0, 119, 182, 0.08);
+    border-color: #0077b6;
+    color: #003049;
+}
+
+body[data-theme="ocean"] #uploadSongBtn {
+    background: linear-gradient(135deg, #0077b6, #0096c7);
+}
+
+body[data-theme="ocean"] .custom-song.active-song {
+    border-color: #0077b6;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #personalMusic {
+        padding: 15px;
+    }
+
+    .custom-song {
+        padding: 10px;
+    }
+
+    .custom-song button {
+        padding: 8px;
+    }
+
+}
+
+/* =========================================
+   FINAL THEME BORDER OVERRIDES
+========================================= */
+
+/* Theme Selector */
+
+body[data-theme] #themeSelector {
+    border: 2px solid var(--theme-primary) !important;
+}
+
+/* Music Player Buttons */
+
+body[data-theme] #musicPlayer .music-controls button {
+    border: 2px solid var(--theme-primary) !important;
+}
+
+/* Music Source Selector */
+
+body[data-theme] #musicPlayer #musicSource {
+    border: 2px solid var(--theme-primary) !important;
+}
+
+/* Personal Music Library */
+
+body[data-theme] #musicPlayer #personalMusic {
+    border: 2px solid var(--theme-primary) !important;
+}
+
+/* Custom Song Buttons */
+
+body[data-theme] #musicPlayer #customSongList button {
+    border: 1px solid var(--theme-primary) !important;
+}
+
+/* Add My Songs */
+
+body[data-theme] #musicPlayer #addMySongsBtn {
+    border: 2px solid var(--theme-primary) !important;
+}

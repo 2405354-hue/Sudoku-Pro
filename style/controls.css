@@ -1,0 +1,144 @@
+select,
+button{
+    padding:8px 15px;
+    font-size:16px;
+    margin:5px;
+    border-radius:5px;
+    border:none;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* Pencil Notes Controls */
+
+#pencilControls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px auto;
+}
+
+#pencilControls button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+#pencilControls button:hover {
+    transform: translateY(-2px);
+}
+
+#notesModeBtn.notes-active {
+    background: #7c4dff;
+    color: white;
+    box-shadow: 0 3px 12px rgba(124, 77, 255, 0.3);
+}
+
+/* Number Completion Tracker */
+
+#numberTracker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.number-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 55px;
+    border: 2px solid var(--theme-border);
+    border-radius: 10px;
+    background: var(--theme-card);
+    color: var(--theme-text);
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.number-progress span {
+    font-size: 13px;
+    margin-top: 3px;
+    opacity: 0.8;
+}
+
+.number-progress:hover {
+    transform: translateY(-3px);
+    border-color: var(--theme-primary);
+}
+
+.number-progress.completed {
+    background: var(--theme-primary);
+    color: white;
+    opacity: 0.65;
+    cursor: default;
+}
+
+.number-progress.active {
+    border: 2px solid var(--theme-primary);
+    box-shadow: 0 0 10px var(--theme-primary);
+}
+
+/* ================================= */
+/* CLASSIC SUDOKU TOOLBAR */
+/* ================================= */
+
+#controls button,
+#controls select {
+    padding: 10px 16px;
+    margin: 3px;
+    border: 2px solid var(--theme-border);
+    border-radius: 9px;
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+
+#controls button:hover,
+#controls select:hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px var(--theme-primary);
+}
+
+/* Click Effect */
+
+#controls button:active {
+    transform: scale(0.95);
+}
+
+/* Focus Effect */
+
+#controls button:focus-visible,
+#controls select:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 3px;
+}
+
+/* Difficulty Selector */
+
+#difficulty {
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+}
+
+/* Theme Selector */
+
+#themeSelector {
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+}

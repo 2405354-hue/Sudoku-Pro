@@ -1,0 +1,670 @@
+/* =========================================
+   SUDOKU PRO - CENTRAL THEME STYLESHEET
+   ========================================= */
+
+
+/* =========================================
+   1. THEME VARIABLES
+   ========================================= */
+
+/* PURPLE DREAM */
+
+body[data-theme="purple"] {
+    --theme-bg: #16002e;
+    --theme-text: #ffffff;
+    --theme-primary: #d500f9;
+    --theme-secondary: #290052;
+    --theme-card: #290052;
+    --theme-cell: #e9d5ff;
+    --theme-cell-text: #3b0764;
+    --theme-border: #d500f9;
+    --theme-hover: #4a148c;
+    --theme-highlight: #c084fc;
+}
+
+/* DARK MODE */
+
+body[data-theme="dark"] {
+    --theme-bg: #000000;
+    --theme-text: #ffd700;
+    --theme-primary: #d4af37;
+    --theme-secondary: #111111;
+    --theme-card: #111111;
+    --theme-cell: #080808;
+    --theme-cell-text: #ffd700;
+    --theme-border: #d4af37;
+    --theme-hover: #292000;
+    --theme-highlight: #493b12;
+}
+
+/* LIGHT MODE */
+
+body[data-theme="light"] {
+    --theme-bg: #f4f6fb;
+    --theme-text: #252b40;
+    --theme-primary: #5478d8;
+    --theme-secondary: #ffffff;
+    --theme-card: #ffffff;
+    --theme-cell: #ffffff;
+    --theme-cell-text: #252b40;
+    --theme-border: #5478d8;
+    --theme-hover: #e5eafa;
+    --theme-highlight: #dce6ff;
+}
+
+/* OCEAN BLUE */
+
+body[data-theme="ocean"] {
+    --theme-bg: #0077b6;
+    --theme-text: #ffffff;
+    --theme-primary: #00e5ff;
+    --theme-secondary: #48cae4;
+    --theme-card: #023e8a;
+    --theme-cell: #90e0ef;
+    --theme-cell-text: #000000;
+    --theme-border: #caf0f8;
+    --theme-hover: #0096c7;
+    --theme-highlight: #ade8f4;
+}
+
+
+/* =========================================
+   2. GENERAL PAGE AND BACKGROUND
+   ========================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+
+    background-size: 400% 400%;
+    background-attachment: fixed;
+
+    animation: themeBackgroundAnimation 15s ease infinite;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+/* Purple background */
+
+body[data-theme="purple"] {
+    background-image: linear-gradient(
+        -45deg,
+        #240046,
+        #5a189a,
+        #7b2cbf,
+        #3c096c,
+        #9d4edd
+    );
+}
+
+/* Dark background */
+
+body[data-theme="dark"] {
+    background-image: linear-gradient(
+        -45deg,
+        #000000,
+        #171717,
+        #292000,
+        #080808,
+        #3d3100
+    );
+}
+
+/* Light background */
+
+body[data-theme="light"] {
+    background-image: linear-gradient(
+        -45deg,
+        #ffffff,
+        #dce6ff,
+        #eaf4ff,
+        #c8d9f5,
+        #f4f6fb
+    );
+}
+
+/* Ocean background */
+
+body[data-theme="ocean"] {
+    background-image: linear-gradient(
+        -45deg,
+        #003566,
+        #0077b6,
+        #00b4d8,
+        #0096c7,
+        #023e8a
+    );
+}
+
+/* Background animation */
+
+@keyframes themeBackgroundAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    25% {
+        background-position: 50% 100%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    75% {
+        background-position: 50% 0%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* =========================================
+   3. GENERAL BUTTONS AND SELECTORS
+   ========================================= */
+
+button,
+select {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+/* Theme-aware button borders */
+
+#modeSelection button,
+#controls button,
+#controls select,
+#challengeControls button,
+#challengeSetup > button,
+#pencilControls button,
+#hintControls button,
+#themeSelector {
+    border-color: var(--theme-primary) !important;
+}
+
+/* Challenge Setup Back Button */
+
+#challengeSetup > button {
+    padding: 12px 25px;
+
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+
+    border: 2px solid var(--theme-primary);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#challengeSetup > button:hover {
+    background: var(--theme-hover);
+    color: var(--theme-text);
+
+    border-color: var(--theme-primary);
+
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px var(--theme-primary);
+}
+
+/* Theme selector */
+
+#themeSelector {
+    padding: 10px 14px;
+    border: 2px solid var(--theme-primary) !important;
+    border-radius: 10px;
+    background: var(--theme-secondary) !important;
+    color: var(--theme-text) !important;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#themeSelector:hover,
+#themeSelector:focus {
+    border-color: var(--theme-primary) !important;
+    box-shadow: 0 0 10px var(--theme-primary);
+}
+/* Classic toolbar */
+
+#controls {
+    background: var(--theme-card);
+    border-color: var(--theme-border);
+    color: var(--theme-text);
+}
+
+#controls button,
+#controls select {
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+    border-color: var(--theme-primary) !important;
+}
+
+#controls button:hover,
+#controls select:hover {
+    background: var(--theme-hover);
+    color: var(--theme-text);
+}
+
+
+/* =========================================
+   4. SUDOKU BOARD
+   ========================================= */
+
+#sudoku input {
+    background-color: var(--theme-cell) !important;
+    color: var(--theme-cell-text) !important;
+    border-color: var(--theme-border) !important;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+#sudoku input:focus {
+    background-color: var(--theme-highlight) !important;
+    color: var(--theme-cell-text) !important;
+    outline: 2px solid var(--theme-primary);
+}
+
+/* Stronger ocean numbers */
+
+body[data-theme="ocean"] #sudoku input {
+    color: #000000 !important;
+    font-weight: 800;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+
+/* =========================================
+   5. PENCIL NOTES
+   ========================================= */
+
+.cell-notes span {
+    color: var(--theme-cell-text);
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* PENCIL NOTES CONTROLS */
+
+#pencilControls button {
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+    border: 2px solid var(--theme-primary);
+    transition: all 0.3s ease;
+}
+
+#pencilControls button:hover {
+    background: var(--theme-hover);
+    color: var(--theme-text);
+    border-color: var(--theme-primary);
+}
+
+/* NOTES ACTIVE */
+
+#notesModeBtn.notes-active {
+    background: var(--theme-highlight);
+    color: var(--theme-cell-text);
+    border: 2px solid var(--theme-primary);
+    box-shadow: 0 0 12px var(--theme-primary);
+}
+
+
+/* =========================================
+   6. MUSIC PLAYER
+   ========================================= */
+
+#musicPlayer {
+    background: var(--theme-card) !important;
+    color: var(--theme-text) !important;
+    border: 2px solid var(--theme-border) !important;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Music information */
+
+#musicPlayer .music-info,
+#musicPlayer #trackName,
+#musicPlayer #musicStatus,
+#musicPlayer label,
+#musicPlayer h3 {
+    color: var(--theme-text) !important;
+}
+
+/* Music buttons */
+
+#musicPlayer button {
+    background: var(--theme-secondary) !important;
+    color: var(--theme-text) !important;
+    border: 2px solid var(--theme-primary) !important;
+    outline: none;
+}
+
+#musicPlayer button:hover,
+#musicPlayer button:focus {
+    background: var(--theme-hover) !important;
+    color: var(--theme-text) !important;
+    border: 2px solid var(--theme-primary) !important;
+    box-shadow: 0 0 10px var(--theme-primary);
+}
+
+/* Music source selector */
+
+#musicPlayer select {
+    background: var(--theme-secondary) !important;
+    color: var(--theme-text) !important;
+    border: 2px solid var(--theme-primary) !important;
+}
+
+/* Volume slider */
+
+#musicPlayer input[type="range"] {
+    accent-color: var(--theme-primary);
+    cursor: pointer;
+}
+
+/* Personal music library */
+
+#personalMusic {
+    background: var(--theme-secondary) !important;
+    color: var(--theme-text) !important;
+    border: 2px solid var(--theme-border) !important;
+    border-radius: 12px;
+}
+
+#personalMusic h3 {
+    color: var(--theme-primary) !important;
+}
+
+/* Uploaded songs */
+
+#customSongList .custom-song {
+    background: var(--theme-card) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--theme-border) !important;
+}
+
+#customSongList .custom-song-name {
+    color: var(--theme-text) !important;
+}
+
+#customSongList button {
+    background: var(--theme-secondary) !important;
+    color: var(--theme-text) !important;
+    border: 1px solid var(--theme-primary) !important;
+}
+
+/* Add My Songs button */
+
+#customSongInput {
+    display: none;
+}
+
+#addMySongsBtn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 10px 0;
+
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+
+    border: 2px solid var(--theme-primary);
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+#addMySongsBtn:hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-primary);
+}
+
+/* Smooth music transitions */
+
+#musicPlayer *,
+#personalMusic * {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* =========================================
+   7. PAUSE SCREEN
+   ========================================= */
+
+.pause-card {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Purple */
+
+body[data-theme="purple"] .pause-card {
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(213, 0, 249, 0.45);
+}
+
+/* Dark */
+
+body[data-theme="dark"] .pause-card {
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+/* Light */
+
+body[data-theme="light"] .pause-card {
+    box-shadow:
+        0 15px 45px rgba(37, 43, 64, 0.15),
+        0 0 25px rgba(84, 120, 216, 0.25);
+}
+
+/* Ocean */
+
+body[data-theme="ocean"] .pause-card {
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(0, 229, 255, 0.5);
+}
+
+/* Resume button */
+
+#resumeBtn {
+    border-color: var(--theme-primary) !important;
+}
+
+
+/* =========================================
+   8. STATISTICS DASHBOARD
+   ========================================= */
+
+.statistics-card {
+    background: var(--theme-card);
+    color: var(--theme-text);
+    border: 2px solid var(--theme-border);
+
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.statistics-card h2,
+.stat-box h3,
+.statistics-best strong {
+    color: var(--theme-primary);
+}
+
+.statistics-card > p,
+.stat-box p {
+    color: var(--theme-text);
+}
+
+.stat-box {
+    background: var(--theme-secondary);
+    border: 1px solid var(--theme-border);
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    background: var(--theme-hover);
+    border-color: var(--theme-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px var(--theme-primary);
+}
+
+.statistics-best {
+    background: var(--theme-secondary);
+    border: 1px solid var(--theme-border);
+}
+
+.statistics-close {
+    background: var(--theme-secondary);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-border);
+}
+
+.statistics-close:hover {
+    background: #ff5c7a;
+    color: white;
+}
+
+.reset-statistics {
+    background: var(--theme-primary);
+    color: var(--theme-bg);
+    border: 2px solid var(--theme-border);
+}
+
+.reset-statistics:hover {
+    background: var(--theme-hover);
+    color: var(--theme-text);
+}
+
+/* Statistics theme shadows */
+
+body[data-theme="purple"] .statistics-card {
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(213, 0, 249, 0.4);
+}
+
+body[data-theme="dark"] .statistics-card {
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+body[data-theme="light"] .statistics-card {
+    box-shadow:
+        0 15px 50px rgba(37, 43, 64, 0.15),
+        0 0 25px rgba(84, 120, 216, 0.25);
+}
+
+body[data-theme="ocean"] .statistics-card {
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 229, 255, 0.45);
+}
+
+
+/* =========================================
+   9. BEST TIME AND GAME ELEMENTS
+   ========================================= */
+
+#bestTime,
+#timer,
+#lives {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+body[data-theme="dark"] #bestTime {
+    color: #ffd700 !important;
+    opacity: 1 !important;
+}
+
+
+/* =========================================
+   10. RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+    #themeSelector {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
+
+/* =========================================
+   11. ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   DROPDOWN FOCUS FIX
+========================================= */
+
+#themeSelector:focus,
+#musicSource:focus {
+    outline: none !important;
+    border-color: var(--theme-primary) !important;
+    box-shadow: none !important;
+}
+
+/* Keyboard accessibility */
+
+#themeSelector:focus-visible,
+#musicSource:focus-visible {
+    outline: 2px solid var(--theme-primary) !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 8px var(--theme-primary) !important;
+}
