@@ -281,7 +281,7 @@ function enterTrackerNumber(number) {
 
     const input = selectedSudokuCell;
 
-    if (!input || input.readOnly || gamePaused || gameFinished) {
+    if (!input || input.classList.contains("fixed") || gamePaused || gameFinished) {
         return;
     }
 
