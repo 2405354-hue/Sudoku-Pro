@@ -20,6 +20,12 @@ body[data-theme="purple"] {
     --theme-border: #d500f9;
     --theme-hover: #4a148c;
     --theme-highlight: #c084fc;
+    --sudoku-selected-bg: #f0abfc;
+    --sudoku-selected-text: #3b0764;
+    --sudoku-area-bg: #c084fc;
+    --sudoku-area-text: #3b0764;
+    --sudoku-same-bg: #fde68a;
+    --sudoku-same-text: #422006;
 }
 
 /* DARK MODE */
@@ -35,6 +41,12 @@ body[data-theme="dark"] {
     --theme-border: #d4af37;
     --theme-hover: #292000;
     --theme-highlight: #493b12;
+    --sudoku-selected-bg: #a78bfa; /* Selected cell: Soft violet */
+    --sudoku-selected-text: #1e1b2e;
+    --sudoku-area-bg: #30264a;     /* Row, column and box: Deep purple */
+    --sudoku-area-text: #e9ddff;
+    --sudoku-same-bg: #c4b5fd;     /* Matching numbers: Lavender */
+    --sudoku-same-text: #241b3b;
 }
 
 /* LIGHT MODE */
@@ -50,6 +62,12 @@ body[data-theme="light"] {
     --theme-border: #5478d8;
     --theme-hover: #e5eafa;
     --theme-highlight: #dce6ff;
+    --sudoku-selected-bg: #5478d8;
+    --sudoku-selected-text: #ffffff;
+    --sudoku-area-bg: #dce6ff;
+    --sudoku-area-text: #252b40;
+    --sudoku-same-bg: #ffe08a;
+    --sudoku-same-text: #4a3410;
 }
 
 /* OCEAN BLUE */
@@ -65,6 +83,12 @@ body[data-theme="ocean"] {
     --theme-border: #caf0f8;
     --theme-hover: #0096c7;
     --theme-highlight: #ade8f4;
+    --sudoku-selected-bg: #00e5ff;
+    --sudoku-selected-text: #003049;
+    --sudoku-area-bg: #ade8f4;
+    --sudoku-area-text: #003049;
+    --sudoku-same-bg: #ffb703;
+    --sudoku-same-text: #172554;
 }
 
 
@@ -667,4 +691,51 @@ body[data-theme="dark"] #bestTime {
     outline: 2px solid var(--theme-primary) !important;
     outline-offset: 3px;
     box-shadow: 0 0 8px var(--theme-primary) !important;
+}
+
+/* =========================================
+   SUDOKU INTERACTIVE CELL HIGHLIGHTING
+========================================= */
+
+/* Same row, column and 3x3 box */
+
+#sudoku input.highlight {
+    background: var(--sudoku-area-bg) !important;
+    color: var(--sudoku-area-text) !important;
+}
+
+/* All matching numbers */
+
+#sudoku input.same-number:not(.tracker-highlight) {
+    background: var(--sudoku-same-bg) !important;
+    color: var(--sudoku-same-text) !important;
+    font-weight: 900 !important;
+    box-shadow: inset 0 0 0 2px var(--theme-primary);
+}
+
+/* Currently selected cell */
+
+#sudoku input.selected {
+    background: var(--sudoku-selected-bg) !important;
+    color: var(--sudoku-selected-text) !important;
+    font-weight: 900 !important;
+    outline: 2px solid var(--theme-primary) !important;
+    outline-offset: -3px;
+    z-index: 5;
+}
+
+/* Duplicate numbers retain their warning colour */
+
+#sudoku input.duplicate-cell {
+    background: #ffcccc !important;
+    color: #c62828 !important;
+    border: 2px solid #e53935 !important;
+}
+
+/* Incorrect entries retain their error colour */
+
+#sudoku input.wrong-cell {
+    background: #ff9999 !important;
+    color: #b71c1c !important;
+    border: 2px solid #d32f2f !important;
 }

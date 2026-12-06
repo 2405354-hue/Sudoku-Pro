@@ -206,7 +206,7 @@ function refreshDuplicateHighlights() {
 
 // Number Completion Tracker
 
-let selectedTrackerNumber = null;
+let selectedSudokuCell = null;
 
 function updateNumberTracker() {
 
@@ -269,27 +269,32 @@ function initializeNumberTracker() {
 
             const number = Number(this.dataset.number);
 
-            if (selectedTrackerNumber === number) {
-
-                selectedTrackerNumber = null;
-
-                document.querySelectorAll(".number-progress").forEach(item => {
-                    item.classList.remove("active");
-                });
-
-                document.querySelectorAll("#sudoku input").forEach(input => {
-                    input.classList.remove("tracker-highlight");
-                });
-
-            } else {
-
-                highlightTrackedNumber(number);
-
-            }
+            enterTrackerNumber(number);
 
         });
 
     });
+
+}
+
+function enterTrackerNumber(number) {
+
+    const input = selectedSudokuCell;
+
+    if (!input || input.readOnly || gamePaused || gameFinished) {
+        return;
+    }
+
+    if (input.value !== "") {
+        return;
+    }
+
+    input.value = number;
+
+    input.dispatchEvent(new Event("input", {
+        bubbles: true
+    }));
+
 }
 
     function drawBoard(puzzle) {
@@ -330,9 +335,11 @@ function initializeNumberTracker() {
 
             input.addEventListener("focus",function(){
 
+                selectedSudokuCell = this;
+
                 highlightCells(this);
 
-});
+            });
 
                 if (row % 3 === 0)
                 input.style.borderTop = "3px solid black";
@@ -469,7 +476,6 @@ function initializeNumberTracker() {
 
         initializeNumberTracker();
         updateNumberTracker();
-        selectedTrackerNumber = null;
 
     }
 
@@ -510,19 +516,6 @@ function highlightCells(selectedInput) {
     });
 
     selectedInput.classList.add("selected");
-
-    // Preserve tracker highlighting.
-    if (selectedTrackerNumber !== null) {
-
-        inputs.forEach(cell => {
-
-            if (Number(cell.value) === selectedTrackerNumber) {
-                cell.classList.add("same-number");
-            }
-
-        });
-
-    }
 
     refreshDuplicateHighlights();
 }
