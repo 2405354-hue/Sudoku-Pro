@@ -308,6 +308,11 @@ function enterTrackerNumber(number) {
                 cell.classList.add("sudoku-cell");
 
                 let input = document.createElement("input");
+                // Prevent the mobile keyboard from opening
+                if (window.matchMedia("(pointer: coarse)").matches) {
+                    input.readOnly = true;
+                    input.inputMode = "none";
+                }
                 input.maxLength = 1;
 
                 let notes = document.createElement("div");
