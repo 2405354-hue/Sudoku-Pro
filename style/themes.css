@@ -762,26 +762,36 @@ body[data-theme="ocean"] {
     --sudoku-box-border: #023e8a;
 }
 
-/* Strong 3x3 box boundaries */
+/* Normal cell borders */
 
-#sudoku input:nth-child(9n + 1) {
+#sudoku .sudoku-cell input {
+    border: 1px solid var(--theme-border) !important;
+}
+
+/* Left boundaries */
+
+#sudoku .sudoku-cell:nth-child(9n + 1) input {
     border-left: 3px solid var(--sudoku-box-border) !important;
 }
 
-#sudoku input:nth-child(9n + 3),
-#sudoku input:nth-child(9n + 6),
-#sudoku input:nth-child(9n + 9) {
+/* Right boundaries */
+
+#sudoku .sudoku-cell:nth-child(9n + 3) input,
+#sudoku .sudoku-cell:nth-child(9n + 6) input,
+#sudoku .sudoku-cell:nth-child(9n + 9) input {
     border-right: 3px solid var(--sudoku-box-border) !important;
 }
+
+/* Top boundary */
 
 #sudoku .sudoku-cell:nth-child(-n + 9) input {
     border-top: 3px solid var(--sudoku-box-border) !important;
 }
 
-#sudoku .sudoku-cell:nth-child(n + 19):nth-child(-n + 27) input {
-    border-bottom: 3px solid var(--sudoku-box-border) !important;
-}
+/* Horizontal 3x3 box boundaries */
 
-#sudoku .sudoku-cell:nth-child(n + 46):nth-child(-n + 54) input {
+#sudoku .sudoku-cell:nth-child(n + 19):nth-child(-n + 27) input,
+#sudoku .sudoku-cell:nth-child(n + 46):nth-child(-n + 54) input,
+#sudoku .sudoku-cell:nth-child(n + 73):nth-child(-n + 81) input {
     border-bottom: 3px solid var(--sudoku-box-border) !important;
 }
