@@ -346,18 +346,6 @@ function enterTrackerNumber(number) {
 
             });
 
-                if (row % 3 === 0)
-                input.style.borderTop = "3px solid black";
-
-                if (col % 3 === 0)
-                input.style.borderLeft = "3px solid black";
-
-                if (row === 8)
-                input.style.borderBottom = "3px solid black";
-
-                if (col === 8)
-                input.style.borderRight = "3px solid black";
-                
     input.addEventListener("keydown", function (e) {
 
     if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) {

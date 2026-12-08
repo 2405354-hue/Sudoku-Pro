@@ -294,6 +294,8 @@ select {
     background-color: var(--theme-cell) !important;
     color: var(--theme-cell-text) !important;
     border-color: var(--theme-border) !important;
+    border-width: 1px;
+    border-style: solid;
 
     transition:
         background-color 0.2s ease,
@@ -738,4 +740,48 @@ body[data-theme="dark"] #bestTime {
     background: #ff9999 !important;
     color: #b71c1c !important;
     border: 2px solid #d32f2f !important;
+}
+
+/* =========================================
+   THEME-AWARE 3x3 SUDOKU BOX BORDERS
+========================================= */
+
+body[data-theme="purple"] {
+    --sudoku-box-border: #6b21a8;
+}
+
+body[data-theme="dark"] {
+    --sudoku-box-border: #b8860b;
+}
+
+body[data-theme="light"] {
+    --sudoku-box-border: #35466b;
+}
+
+body[data-theme="ocean"] {
+    --sudoku-box-border: #023e8a;
+}
+
+/* Strong 3x3 box boundaries */
+
+#sudoku input:nth-child(9n + 1) {
+    border-left: 3px solid var(--sudoku-box-border) !important;
+}
+
+#sudoku input:nth-child(9n + 3),
+#sudoku input:nth-child(9n + 6),
+#sudoku input:nth-child(9n + 9) {
+    border-right: 3px solid var(--sudoku-box-border) !important;
+}
+
+#sudoku .sudoku-cell:nth-child(-n + 9) input {
+    border-top: 3px solid var(--sudoku-box-border) !important;
+}
+
+#sudoku .sudoku-cell:nth-child(n + 19):nth-child(-n + 27) input {
+    border-bottom: 3px solid var(--sudoku-box-border) !important;
+}
+
+#sudoku .sudoku-cell:nth-child(n + 46):nth-child(-n + 54) input {
+    border-bottom: 3px solid var(--sudoku-box-border) !important;
 }
