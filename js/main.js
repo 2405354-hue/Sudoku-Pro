@@ -160,8 +160,13 @@ function startTimeChallenge(difficulty) {
         "Difficulty: " + difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
 
     document.getElementById("challengeGameOverModal").classList.remove("show");
+    document.getElementById("challengeVictoryModal").classList.remove("show");
     document.getElementById("victoryModal").classList.remove("show");
 
+    if (typeof stopConfetti === "function") {
+        stopConfetti();
+    }
+    
     document.getElementById("lives").innerHTML = "❤️❤️❤️";
     document.getElementById("lives").style.display = "block";
 
