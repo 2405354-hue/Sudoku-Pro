@@ -132,3 +132,30 @@
     box-shadow: 0 0 10px var(--theme-primary);
     transition: background 0.25s ease, box-shadow 0.25s ease;
 }
+
+/* Keep Sudoku board and Number Tracker aligned on mobile */
+
+@media (max-width: 430px) {
+
+    #sudoku {
+        grid-template-columns: repeat(9, calc((95vw - 2px) / 9));
+        grid-template-rows: repeat(9, calc((95vw - 2px) / 9));
+        width: 95vw;
+    }
+
+    .sudoku-cell {
+        width: 100%;
+        height: 100%;
+    }
+
+    .sudoku-cell input {
+        width: 100%;
+        height: 100%;
+    }
+
+    #numberTracker {
+        width: 95vw;
+        gap: 3px;
+    }
+
+}
