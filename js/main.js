@@ -395,3 +395,37 @@ function recordChallengeWin(difficulty, completionSeconds) {
 
     updateChallengeRecords();
 }
+
+// ========================================
+// RESET TIME CHALLENGE RECORDS
+// ========================================
+
+function resetChallengeRecords() {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset ALL Time Challenge records?\n\n" +
+        "This will clear:\n" +
+        "🏆 Best Times\n" +
+        "🎮 Games Played\n" +
+        "🥇 Games Won\n" +
+        "📊 Win Rates\n" +
+        "⏱️ Average Times\n\n" +
+        "This action cannot be undone."
+    );
+
+    if (!confirmReset) return;
+
+    const difficulties = ["easy", "medium", "hard"];
+
+    difficulties.forEach(difficulty => {
+
+        localStorage.removeItem("challengeBest_" + difficulty);
+
+        localStorage.removeItem("challengeStats_" + difficulty);
+
+    });
+
+    updateChallengeRecords();
+
+    alert("✅ All Time Challenge records have been reset!");
+}
