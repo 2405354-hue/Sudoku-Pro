@@ -1,3 +1,15 @@
+/* Hide Personal Music Library by default */
+
+#personalMusic {
+    display: none;
+}
+
+/* Show only when Personal Music is selected */
+
+#personalMusic.show {
+    display: block;
+}
+
 /* =====================================
    PERSONAL MUSIC LIBRARY
 ===================================== */

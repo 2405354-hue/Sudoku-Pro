@@ -73,9 +73,31 @@
 
         </div>
 
-        <!-- ================================= -->
-        <!-- MUSIC PLAYER -->
-        <!-- ================================= -->
+        <!-- MUSIC PLAYER NAVIGATION -->
+
+        <div class="music-page-entry">
+        
+            <button onclick="openMusicPage('home')">
+        
+                🎵 Music Player
+        
+                <span>Explore your music library</span>
+        
+            </button>
+        
+        </div>
+
+    </div>
+
+    <!-- ================================= -->
+    <!-- MUSIC PLAYER PAGE -->
+    <!-- ================================= -->
+
+    <div id="musicPage" style="display:none;">
+    
+        <h2>🎵 Music Player</h2>
+
+        <p>Enjoy your favourite music while playing Sudoku!</p>
 
         <div id="musicPlayer">
 
@@ -112,15 +134,14 @@
 
                 <label for="volumeSlider">Volume</label>
 
-                <input type="range" id="volumeSlider" min="0" max="100" step="1" value="50">
+                <input type="range" id="volumeSlider"
+                    min="0" max="100" step="1" value="50">
 
                 <span id="volumeValue">50%</span>
 
             </div>
 
             <p id="musicStatus">Music Ready</p>
-
-            <!-- MUSIC SOURCE -->
 
             <div class="music-source">
 
@@ -133,8 +154,6 @@
 
             </div>
 
-            <!-- PERSONAL MUSIC LIBRARY -->
-
             <div id="personalMusic">
 
                 <h3>🎧 My Music Library</h3>
@@ -143,7 +162,8 @@
                     🎵 Add My Songs
                 </label>
 
-                <input type="file" id="customSongInput" accept="audio/*" multiple>
+                <input type="file" id="customSongInput"
+                    accept="audio/*" multiple>
 
                 <div id="customSongList"></div>
 
@@ -153,8 +173,11 @@
 
         </div>
 
-    </div>
+        <button onclick="closeMusicPage()" class="music-back-btn">
+            ⬅ Back
+        </button>
 
+    </div>
 
     <!-- ================================= -->
     <!-- CHALLENGE SETUP -->
@@ -298,10 +321,6 @@
 
             <button onclick="togglePause()">
                 ⏸️ Pause
-            </button>
-
-            <button onclick="restartCurrentGame()">
-                🔄 Restart
             </button>
 
             <button onclick="returnToMainMenu()">
@@ -508,6 +527,10 @@
 
             <button onclick="restartCurrentGame()">
                 🔄 Restart
+            </button>
+
+            <button onclick="openMusicPage('pause')">
+                🎵 Music Player
             </button>
 
             <button id="mainMenuBtn" onclick="returnToMainMenu()">

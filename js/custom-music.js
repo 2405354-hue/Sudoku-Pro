@@ -285,6 +285,21 @@ function renderCustomPlaylist() {
 
 function switchMusicSource(source) {
 
+        const personalMusic = document.getElementById("personalMusic");
+        const musicSource = document.getElementById("musicSource");
+
+        // Show Personal Music Library only when selected.
+        if (source === "custom" || source === "personal") {
+            personalMusic.classList.add("show");
+
+            if (musicSource.value !== "custom") {
+                musicSource.value = "custom";
+            }
+
+        } else {
+            personalMusic.classList.remove("show");
+        }
+
     const wasPlaying = !musicPlayer.paused;
 
     musicPlayer.pause();
@@ -378,7 +393,9 @@ async function playCustomTrack(index) {
 
     isCustomMusicMode = true;
 
-    document.getElementById("musicSource").value = "personal";
+    document.getElementById("musicSource").value = "custom";
+
+    document.getElementById("personalMusic").classList.add("show");
 
     musicPlayer.pause();
 

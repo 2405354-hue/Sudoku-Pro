@@ -72,3 +72,68 @@ function returnToMainMenu() {
     document.getElementById("challengeVictoryModal").classList.remove("show");
 
 }
+
+// =====================================
+// MUSIC PLAYER PAGE NAVIGATION
+// =====================================
+
+let musicPageReturnTo = "home";
+
+function openMusicPage(source = "home") {
+
+    musicPageReturnTo = source;
+
+    const musicPage = document.getElementById("musicPage");
+    const modeSelection = document.getElementById("modeSelection");
+    const classicPage = document.getElementById("classicPage");
+    const pauseOverlay = document.getElementById("pauseOverlay");
+
+    if (source === "pause") {
+
+        // Keep the game paused.
+        gamePaused = true;
+
+        // Hide the game and pause popup.
+        classicPage.style.display = "none";
+        pauseOverlay.classList.remove("show");
+
+    } else {
+
+        // Hide the home screen.
+        modeSelection.style.display = "none";
+
+    }
+
+    // Show the separate Music Player page.
+    musicPage.style.display = "block";
+}
+
+
+function closeMusicPage() {
+
+    const musicPage = document.getElementById("musicPage");
+    const modeSelection = document.getElementById("modeSelection");
+    const classicPage = document.getElementById("classicPage");
+    const pauseOverlay = document.getElementById("pauseOverlay");
+
+    // Hide Music Player.
+    musicPage.style.display = "none";
+
+    if (musicPageReturnTo === "pause") {
+
+        // Restore the paused game screen.
+        classicPage.style.display = "block";
+
+        // Show the pause popup again.
+        pauseOverlay.classList.add("show");
+
+        // Do NOT resume the timer here.
+        gamePaused = true;
+
+    } else {
+
+        // Return to home screen.
+        modeSelection.style.display = "block";
+
+    }
+}

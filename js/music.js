@@ -359,28 +359,47 @@ function loadTrack(index) {
 
 // Play or pause.
 async function toggleMusic() {
+
     if (!musicPlayer.paused) {
+
         musicPlayer.pause();
+
         musicStatus.textContent = "Music paused.";
+
         return;
     }
 
     try {
-        musicStatus.textContent = "Loading music...";
 
-        console.log("Trying to play:", musicPlayer.src);
+        musicStatus.textContent = "Loading music...";
 
         await musicPlayer.play();
 
-        musicStatus.textContent =
-            "🎵 Now playing: " + musicTracks[currentTrack].name;
+        // Display the correct song name.
+        if (isCustomMusicMode) {
+
+            const song = customMusicTracks[customCurrentIndex];
+
+            musicStatus.textContent = song
+                ? "🎶 Now playing: " + song.name
+                : "🎧 Personal music selected.";
+
+        } else {
+
+            musicStatus.textContent =
+                "🎵 Now playing: " + musicTracks[currentTrack].name;
+
+        }
 
     } catch (error) {
+
         console.error("Music error:", error.name, error.message);
 
         musicStatus.textContent =
             "Error: " + error.name + ". Press F12 and check Console.";
+
     }
+
 }
 
 // Change tracks.
