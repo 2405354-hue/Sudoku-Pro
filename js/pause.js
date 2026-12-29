@@ -137,3 +137,11 @@ function closeMusicPage() {
 
     }
 }
+
+function hideChallengePauseButton() {
+    const pauseBtn = document.getElementById("challengePauseBtn");
+
+    if (pauseBtn) {
+        pauseBtn.style.display = "none";
+    }
+}

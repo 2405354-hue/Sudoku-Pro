@@ -155,6 +155,7 @@ function startTimeChallenge(difficulty) {
 
     document.getElementById("challengeHeader").style.display = "block";
     document.getElementById("challengeControls").style.display = "flex";
+    document.getElementById("challengePauseBtn").style.display = "inline-block";
 
     document.getElementById("challengeDifficultyLabel").textContent =
         "Difficulty: " + difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
@@ -198,7 +199,10 @@ function startTimeChallenge(difficulty) {
 function handleChallengeTimeout() {
 
     gameFinished = true;
+
     clearInterval(timerInterval);
+
+    hideChallengePauseButton();
 
     const finalTime = document.getElementById("challengeFinalTime");
 
@@ -210,6 +214,12 @@ function handleChallengeTimeout() {
             String(mins).padStart(2, "0") + ":" +
             String(secs).padStart(2, "0");
     }
+
+    document.getElementById("challengeGameOverTitle").textContent =
+        "Time's Up!";
+
+    document.getElementById("challengeGameOverMessage").textContent =
+        "Better luck next time!";
 
     document.getElementById("challengeGameOverModal").classList.add("show");
 }

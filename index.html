@@ -323,7 +323,7 @@
 
         <div id="challengeControls" style="display:none;">
 
-            <button onclick="togglePause()">
+            <button id="challengePauseBtn" onclick="togglePause()">
                 ⏸️ Pause
             </button>
 
@@ -589,15 +589,15 @@
 <!-- CHALLENGE GAME OVER MODAL -->
 <!-- ================================= -->
 
-<div id="challengeGameOverModal" class="victory-modal">
+<div id="challengeGameOverModal" class="victory-modal challenge-gameover-review">
 
     <div class="victory-card">
 
         <div class="trophy">⏰</div>
 
-        <h1>Time's Up!</h1>
+        <h1 id="challengeGameOverTitle">Time's Up!</h1>
 
-        <p class="victory-message">
+        <p class="victory-message" id="challengeGameOverMessage">
             Better luck next time!
         </p>
 

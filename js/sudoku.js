@@ -441,9 +441,32 @@ function enterTrackerNumber(number) {
 
                     clearInterval(timerInterval);
 
-                    alert("💀 Game Over!");
+                    if (currentGameMode === "challenge") {
+
+                        hideChallengePauseButton();
+
+                        document.getElementById("challengeGameOverTitle").textContent =
+                            "💀 Game Over!";
+
+                        document.getElementById("challengeGameOverMessage").textContent =
+                            "You ran out of lives! Better luck next time.";
+
+                        const finalTime = document.getElementById("challengeFinalTime");
+
+                        if (finalTime) {
+                            finalTime.textContent = formatChallengeTime(seconds);
+                        }
+
+                        document.getElementById("challengeGameOverModal").classList.add("show");
+
+                    } else {
+
+                        alert("💀 Game Over!");
+
+                    }
 
                     return;
+                
                 }
 
             } else {
@@ -591,6 +614,8 @@ function checkWin() {
             challengeDifficulty.slice(1);
 
         document.getElementById("challengeVictoryModal").classList.add("show");
+
+        hideChallengePauseButton();
 
         launchConfetti();
 

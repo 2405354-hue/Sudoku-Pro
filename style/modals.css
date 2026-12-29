@@ -746,3 +746,40 @@ body.game-paused #sudoku {
         transform: translateY(-10px);
     }
 }
+
+/* =====================================
+   CHALLENGE GAME OVER - PUZZLE REVIEW
+===================================== */
+
+.challenge-gameover-review {
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: none !important;
+    align-items: flex-start;
+    padding-top: 20px;
+    pointer-events: none;
+}
+
+.challenge-gameover-review .victory-card {
+    width: 380px;
+    padding: 18px 22px;
+    pointer-events: auto;
+}
+
+.challenge-gameover-review .trophy {
+    font-size: 40px;
+    animation: none;
+}
+
+.challenge-gameover-review .victory-card h1 {
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.challenge-gameover-review .victory-message {
+    margin: 5px 0;
+}
+
+.challenge-gameover-review .victory-time {
+    margin: 10px 0;
+    padding: 10px;
+}
